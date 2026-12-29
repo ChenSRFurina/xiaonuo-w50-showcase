@@ -1351,6 +1351,11 @@
         <span class="brand-pill">v3 真机实拍</span>
       </a>
       <div class="nav-links">
+        <label style="font-size:13px;color:var(--teal)">画质
+          <select id="playback-quality" style="font:inherit;color:inherit;padding:5px 8px;border:1px solid var(--teal-border);border-radius:14px;background:var(--teal-soft)">
+            <option value="auto">自动</option><option value="lite">流畅</option><option value="original">原画</option>
+          </select>
+        </label>
         <a href="#home-workbench">01 工作台页面</a>
         <a href="#home-comparisons">35 动作对比标签</a>
         <a href="#dance-platform" class="dark-link">02 跳舞学习平台</a>
@@ -1898,8 +1903,8 @@
           </div>
         </div>
         <div class="theater-body" id="mj-player-wrap">
-          <video class="theater-video sync-video mode-real" controls preload="none" playsinline src="./showcase_assets/dance/mj_human_vs_real.mp4"></video>
-          <video class="theater-video sync-video mode-sim hidden" controls preload="none" playsinline src="./showcase_assets/dance/mj_compare_3d.mp4"></video>
+          <video class="theater-video sync-video mode-real" controls preload="none" playsinline data-original="./showcase_assets/dance/mj_human_vs_real.mp4"></video>
+          <video class="theater-video sync-video mode-sim hidden" controls preload="none" playsinline data-original="./showcase_assets/dance/mj_compare_3d.mp4"></video>
         </div>
       </div>
 
@@ -1918,7 +1923,7 @@
         </div>
         <div class="theater-body" id="hc-player-wrap">
           <div class="mode-merged">
-            <video class="theater-video sync-video" controls preload="none" playsinline src="./showcase_assets/headcam/headcam_imitation_compare.mp4"></video>
+            <video class="theater-video sync-video" controls preload="none" playsinline data-original="./showcase_assets/headcam/headcam_imitation_compare.mp4"></video>
           </div>
           <div class="mode-split hidden">
             <div class="dual-split">
@@ -1928,7 +1933,7 @@
                   <span>1.mp4 · 8.2s · 960×540</span>
                 </div>
                 <div class="dual-pane-body">
-                  <video id="hc-orig-left" controls preload="none" playsinline loop src="./showcase_assets/headcam/headcam_ref_1.mp4"></video>
+                  <video id="hc-orig-left" controls preload="none" playsinline loop data-original="./showcase_assets/headcam/headcam_ref_1.mp4"></video>
                 </div>
               </div>
               <div class="dual-pane">
@@ -1937,7 +1942,7 @@
                   <span>fitness.mp4 · 31.0s · H.264</span>
                 </div>
                 <div class="dual-pane-body">
-                  <video id="hc-orig-right" controls preload="none" playsinline src="./showcase_assets/headcam/headcam_real_fitness.mp4"></video>
+                  <video id="hc-orig-right" controls preload="none" playsinline data-original="./showcase_assets/headcam/headcam_real_fitness.mp4"></video>
                 </div>
               </div>
             </div>
@@ -2004,6 +2009,35 @@
           el.classList.add('hidden');
         });
       }
+
+            const quality = document.getElementById('playback-quality');
+      const nav = performance.getEntriesByType?.('navigation')[0];
+      const slow = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType || '') ||
+        !nav || (nav.responseStart > 300 || nav.responseEnd - nav.responseStart > 35);
+      try {
+        const saved = localStorage.getItem('xiaonuo-video-quality');
+        if (['auto','lite','original'].includes(saved)) quality.value = saved;
+      } catch {}
+      function videoURL(src) {
+        const lite = quality.value === 'lite' || (quality.value === 'auto' && slow);
+        return lite ? src.replace('showcase_assets/', 'lite/') : src;
+      }
+      function updatePlayers() {
+        for (const player of document.querySelectorAll('video[data-original]')) {
+          const next = videoURL(player.dataset.original);
+          if (player.getAttribute('src') === next) continue;
+          const time = player.currentTime, playing = !player.paused;
+          player.setAttribute('src', next);
+          if (time) player.currentTime = time;
+          if (playing) player.play().catch(() => {});
+        }
+      }
+      quality.options[0].textContent = slow ? '自动 · 流畅' : '自动 · 原画';
+      quality.addEventListener('change', () => {
+        try { localStorage.setItem('xiaonuo-video-quality', quality.value); } catch {}
+        updatePlayers();
+      });
+      updatePlayers();
 
       // Load metadata only for a visible player near the viewport.
       if ('IntersectionObserver' in window) {
@@ -2109,7 +2143,7 @@
               <span class="real-sound-tag">${item.audio ? '🔊 真机实录原声' : '🤫 无声待机实拍'}</span>
             </div>
             <div class="real-video-stage">
-              <video id="modal-right-video" class="sync-video" controls autoplay playsinline src="${item.realVideo}"></video>
+              <video id="modal-right-video" class="sync-video" controls autoplay playsinline src="${videoURL(item.realVideo)}"></video>
             </div>
           </div>` : `
           <div class="compare-right missing-real">
