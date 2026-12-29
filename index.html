@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小诺 W50 阶段成果展示 · 家庭场景动作库 &amp; 跳舞学习平台</title>
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --teal: #1d6b5c;
+      --teal-dark: #134e4a;
+      --teal-soft: #e6f6f2;
+      --teal-border: #99e2d0;
+      --amber-bg: #fef7e6;
+      --amber-ink: #9a5b13;
+      --amber-border: #f5deb3;
+      --dark-bg: #0a1019;
+      --dark-card: #111926;
+      --dark-card-2: #162233;
+      --dark-line: #233247;
+      --dark-ink: #f1f5f9;
+      --dark-muted: #94a3b8;
+      --mint: #7be3c8;
+      --mint-dim: rgba(123, 227, 200, .14);
+      --radius: 16px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, .04), 0 12px 32px rgba(15, 23, 42, .06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], div[id] { scroll-margin-top: 74px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+
+    /* Top Sticky Navigation */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topnav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d6b5c, #0f766e);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, .25);
+    }
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all .15s;
+    }
+    .nav-links a:hover {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .nav-links a.dark-link {
+      background: #0f172a;
+      color: #ccfbf1;
+    }
+    .nav-links a.dark-link:hover {
+      background: #1e293b;
+      color: #7be3c8;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1623 0%, #10383a 55%, #196457 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 38px 32px;
+      box-shadow: 0 18px 44px rgba(11, 22, 35, .18);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123, 227, 200, .24), transparent 68%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: #a7f3d0;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      line-height: 1.25;
+    }
+    .hero-desc {
+      margin: 0;
+      max-width: 880px;
+      color: rgba(241, 245, 249, .88);
+      font-size: 15px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 14px;
+      padding: 15px 18px;
+      backdrop-filter: blur(8px);
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val small {
+      font-size: 13px;
+      font-weight: 600;
+      color: #99f6e4;
+      margin-left: 4px;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      color: rgba(226, 232, 240, .86);
+      margin-top: 5px;
+    }
+
+    /* Section Header */
+    .part-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 34px 0 16px;
+      flex-wrap: wrap;
+    }
+    .part-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .part-header h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+    .part-sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Browser Showcase Card */
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .browser-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .browser-dots i {
+      width: 11px; height: 11px; border-radius: 50%; display: block;
+    }
+    .browser-dots i:nth-child(1) { background: #f87171; }
+    .browser-dots i:nth-child(2) { background: #fbbf24; }
+    .browser-dots i:nth-child(3) { background: #34d399; }
+    .browser-url {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .browser-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .seg-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .seg-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .browser-viewport {
+      background: #eef2f6;
+      position: relative;
+    }
+    .browser-viewport img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .browser-viewport iframe {
+      display: block;
+      width: 100%;
+      height: 760px;
+      border: 0;
+      background: #fff;
+    }
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--line);
+    }
+    .feature-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .feature-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .feature-item span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* =======================================================
+       PART 1-B: COMPACT ACTION TAG WALL + POPUP MODAL
+       ======================================================= */
+    .tag-wall-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .filter-bar {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-count-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .legend-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .legend-inline i {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .legend-inline i.dot-real { background: #10b981; }
+    .legend-inline i.dot-sim { background: #f59e0b; }
+    .filter-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      width: 230px;
+      outline: none;
+      background: #fff;
+    }
+    .search-box:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(29, 107, 92, .12);
+    }
+    .only-real-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .cat-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .cat-pill span {
+      opacity: .72;
+      margin-left: 3px;
+    }
+    .cat-pill:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .cat-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* Grouped Compact Tag Wall */
+    .tag-wall-body {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tag-group {
+      display: grid;
+      grid-template-columns: 146px minmax(0, 1fr);
+      align-items: start;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .tag-group:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .tag-group-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .cat-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+      flex-shrink: 0;
+    }
+    .tag-group-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid #dbe4ec;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all .16s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+    }
+    .action-chip:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(29, 107, 92, .12);
+    }
+    .action-chip:active { transform: translateY(0); }
+    .action-chip.active-chip {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(29, 107, 92, .25);
+    }
+    .action-chip.active-chip .chip-id,
+    .action-chip.active-chip .chip-dur {
+      background: rgba(255, 255, 255, .18);
+      color: #fff;
+    }
+    .chip-dot {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    }
+    .action-chip.has-real .chip-dot { background: #10b981; }
+    .action-chip.sim-only .chip-dot { background: #f59e0b; }
+    .chip-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .chip-name {
+      font-weight: 700;
+      letter-spacing: .1px;
+    }
+    .chip-exp {
+      width: 22px;
+      height: 15px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+    .chip-extra {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+    .chip-dur {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .tag-wall-hint {
+      padding: 11px 22px;
+      background: #f8fafc;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =======================================================
+       POPUP ACTION COMPARISON MODAL
+       ======================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(9, 15, 26, .72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(10px) scale(.985);
+      transition: transform .18s ease;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .modal-id-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #fff;
+    }
+    .modal-cat-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border: 1px solid var(--amber-border);
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .modal-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-nav-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .14s;
+    }
+    .modal-nav-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .modal-nav-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+    .modal-close-btn {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all .14s;
+    }
+    .modal-close-btn:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      background: #f4f7fa;
+    }
+    .modal-compare {
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) 42px minmax(0, 1fr);
+      align-items: stretch;
+    }
+    .modal-foot {
+      padding: 10px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Left: Authentic 8088 Workbench Action Card (Inside Modal) */
+    .wb-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #fff;
+      border: 1px solid #dde5ec;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .wb-media {
+      position: relative;
+      background: #14191f;
+      aspect-ratio: 4 / 3.35;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .wb-thumb, .wb-sim-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .wb-id {
+      position: absolute;
+      top: 10px; left: 10px; z-index: 2;
+      background: rgba(15, 23, 42, .74);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, .14);
+    }
+    .wb-dur {
+      position: absolute;
+      top: 10px; right: 10px; z-index: 2;
+      background: rgba(15, 23, 42, .74);
+      color: #99f6e4;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .wb-sim-toggle {
+      position: absolute;
+      bottom: 10px; right: 10px; z-index: 2;
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(15, 23, 42, .76);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all .15s;
+    }
+    .wb-sim-toggle:hover, .wb-sim-toggle.active {
+      background: var(--teal);
+      border-color: #7be3c8;
+      color: #fff;
+    }
+    .wb-body {
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 9px;
+    }
+    .wb-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wb-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .wb-spec {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+    }
+    .wb-line {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+      min-height: 42px;
+    }
+    .muted-line { color: #94a3b8; font-style: italic; }
+    .wb-tags {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .tag-sub {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border: 1px solid var(--amber-border);
+    }
+    .tag-exp {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      padding-left: 5px;
+    }
+    .tag-exp img {
+      width: 24px;
+      height: 16px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #0f172a;
+    }
+    .tag-extra {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+    .wb-actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .card-btn {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink-2);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all .15s;
+    }
+    .card-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .card-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+    .primary-card-btn {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .primary-card-btn:hover:not(:disabled) {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+      color: #fff;
+    }
+    .audio-btn.playing {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
+    }
+
+    /* Middle VS divider */
+    .compare-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .compare-arrow::before {
+      content: "";
+      position: absolute;
+      top: 12px; bottom: 12px;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, #cbd5e1 20%, #cbd5e1 80%, transparent);
+    }
+    .compare-arrow span {
+      position: relative;
+      z-index: 1;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Right: Real-Robot Execution Panel (Inside Modal) */
+    .compare-right {
+      display: flex;
+      flex-direction: column;
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      color: #f8fafc;
+    }
+    .real-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #131f33;
+      border-bottom: 1px solid #22324c;
+      flex-wrap: wrap;
+    }
+    .real-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .real-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, .16);
+      color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, .32);
+    }
+    .real-badge.warn {
+      background: rgba(245, 158, 11, .16);
+      color: #fcd34d;
+      border-color: rgba(252, 211, 77, .35);
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+    .real-meta {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .real-sound-tag {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, .07);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .real-video-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #182334 0%, #0b111b 100%);
+      padding: 10px;
+      min-height: 440px;
+    }
+    .real-video-stage video {
+      width: 100%;
+      max-height: 500px;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+    .fallback-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* =======================================================
+       PART 2: DARK MOTION STUDIO SECTION (18508 + MJ + HEADCAM)
+       ======================================================= */
+    .studio-band {
+      background: linear-gradient(180deg, #0b111b 0%, #0e1624 100%);
+      color: var(--dark-ink);
+      padding: 56px 0 72px;
+      margin-top: 12px;
+      border-top: 1px solid #1e293b;
+    }
+    .studio-band .part-tag {
+      background: var(--mint-dim);
+      color: var(--mint);
+      border-color: rgba(123, 227, 200, .35);
+    }
+    .studio-band .part-header h2 { color: #fff; }
+    .studio-band .part-sub { color: var(--dark-muted); }
+
+    .dark-showcase {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+      margin-bottom: 32px;
+    }
+    .dark-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      background: #0d1522;
+      border-bottom: 1px solid var(--dark-line);
+      flex-wrap: wrap;
+    }
+    .dark-url {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #162233;
+      border: 1px solid #283a52;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .dark-btn {
+      border: 1px solid #2b3d56;
+      background: #162233;
+      color: #cbd5e1;
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .dark-btn:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+    .dark-btn.active {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #07221c;
+    }
+
+    .task-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      background: linear-gradient(90deg, rgba(123, 227, 200, .12), rgba(56, 189, 248, .06));
+      border-top: 1px solid var(--dark-line);
+      border-bottom: 1px solid var(--dark-line);
+      flex-wrap: wrap;
+    }
+    .task-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .task-check {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--mint); color: #07221c;
+      display: grid; place-items: center; font-weight: 900; font-size: 14px;
+    }
+    .task-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--mint);
+      background: rgba(123, 227, 200, .12);
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(123, 227, 200, .28);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      padding: 18px 20px;
+      background: #0d1522;
+    }
+    .metric-box {
+      background: var(--dark-card-2);
+      border: 1px solid var(--dark-line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .metric-box span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--dark-muted);
+      margin-bottom: 5px;
+    }
+    .metric-box strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-note {
+      padding: 0 20px 18px;
+      font-size: 12.5px;
+      color: #f5c372;
+      background: #0d1522;
+    }
+
+    .theater-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+      margin-bottom: 32px;
+    }
+    .theater-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--dark-line);
+      flex-wrap: wrap;
+    }
+    .theater-head h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--mint);
+      font-size: 14px;
+      background: var(--mint-dim);
+      padding: 2px 9px;
+      border-radius: 7px;
+    }
+    .theater-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--dark-muted);
+    }
+    .theater-body {
+      padding: 20px;
+      background: #090e17;
+    }
+    .theater-video {
+      width: 100%;
+      max-height: 700px;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+      border: 1px solid #1e2d42;
+    }
+
+    .dual-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .dual-pane {
+      background: var(--dark-card-2);
+      border: 1px solid var(--dark-line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .dual-pane-head {
+      padding: 11px 15px;
+      background: #101a28;
+      border-bottom: 1px solid var(--dark-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .dual-pane-head span {
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--mint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .dual-pane-body {
+      flex: 1;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      background: #070b12;
+    }
+    .dual-pane-body video {
+      width: 100%;
+      max-height: 480px;
+      border-radius: 10px;
+      background: #000;
+    }
+    .dual-sync-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 18px 22px;
+      background: #0d1522;
+      border-top: 1px solid var(--dark-line);
+    }
+    .pipe-step {
+      background: var(--dark-card-2);
+      border: 1px solid var(--dark-line);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .pipe-step strong {
+      display: block;
+      color: var(--mint);
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .pipe-step p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--dark-muted);
+    }
+
+    .page-footer {
+      text-align: center;
+      padding: 28px 20px 36px;
+      color: var(--dark-muted);
+      font-size: 12.5px;
+      background: #080d15;
+      border-top: 1px solid #182334;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1080px) {
+      .kpi-grid, .feature-strip { grid-template-columns: repeat(2, 1fr); }
+      .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+      .tag-group { grid-template-columns: 1fr; gap: 8px; }
+      .modal-compare { grid-template-columns: 1fr; gap: 14px; }
+      .compare-arrow { display: none; }
+      .dual-split { grid-template-columns: 1fr; }
+      .pipeline-steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 22px; }
+      .kpi-grid, .feature-strip, .metrics-grid { grid-template-columns: 1fr 1fr; }
+      .modal-backdrop { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">🤖</span>
+        <span>小诺 W50 阶段成果展示</span>
+        <span class="brand-pill">v3 真机实拍</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home-workbench">01 工作台页面</a>
+        <a href="#home-comparisons">35 动作对比标签</a>
+        <a href="#dance-platform" class="dark-link">02 跳舞学习平台</a>
+        <a href="#mj-compare" class="dark-link">MJ 真人 vs 真机</a>
+        <a href="#headcam-compare" class="dark-link">头摄录制后模仿</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">HB200s v3 · 19-DOF 真机落地成果汇报</div>
+      <h1>小诺家庭场景动作库 &amp; 跳舞学习平台</h1>
+      <p class="hero-desc">
+        完整展示当前两大核心能力与 339 号真机实拍效果：一方面打通 35 个家庭高频场景动作的「运控 + 灯板表情 + 语音卡点」三模态工作台；另一方面构建支持外部视频上传与机器人头部相机第一视角录制的端到端动作学习与模仿平台。
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">35<small>个动作</small></div>
+          <div class="kpi-label">7 大居家场景 · 33 条真机实拍切片对比</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">三模态<small>一键联播</small></div>
+          <div class="kpi-label">19 关节轨迹 + 27 种灯板表情 + 34 条原声卡点</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">100%<small>姿态检出</small></div>
+          <div class="kpi-label">MJ 街舞学习 · 112.3 BPM 对齐 · 0 碰撞</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">头摄闭环<small>即录即学</small></div>
+          <div class="kpi-label">小诺头部相机录制真人示范 → 真机即时模仿</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PART 1: 家庭场景动作工作台 (8088)
+         ========================================== -->
+    <section id="home-workbench">
+      <div class="part-header">
+        <div>
+          <span class="part-tag">PART 01 · 家庭场景动作</span>
+          <h2>小诺家庭真机控制台工作台</h2>
+          <p class="part-sub">本地服务 <code>http://127.0.0.1:8088/</code> · 三栏式工作台支持多机调度、场景检索、正面 3D 动态预览与三模态真机一键联播。</p>
+        </div>
+      </div>
+
+      <div class="showcase-card">
+        <div class="browser-bar">
+          <div class="browser-dots"><i></i><i></i><i></i></div>
+          <div class="browser-url">🔒 http://127.0.0.1:8088/ — 小诺家庭真机控制台 · W50 / v3 三模态联播</div>
+          <div class="browser-controls">
+            <button type="button" class="seg-btn active" data-target="wb-view" data-mode="shot">📸 工作台高清截图</button>
+            <button type="button" class="seg-btn" data-target="wb-view" data-mode="live" data-src="http://127.0.0.1:8088/">🌐 实时工作台 (8088)</button>
+            <a class="seg-btn" href="http://127.0.0.1:8088/" target="_blank" rel="noopener">↗ 新窗口打开</a>
+          </div>
+        </div>
+        <div class="browser-viewport" id="wb-view">
+          <img loading="lazy" decoding="async" class="view-shot" src="./showcase_assets/screenshots/workbench_8088.png" alt="小诺家庭真机控制台 8088 界面截图" />
+          <iframe class="view-live hidden" title="小诺家庭真机控制台实时页面"></iframe>
+        </div>
+        <div class="feature-strip">
+          <div class="feature-item">
+            <strong>⚡ 三模态一键联播</strong>
+            <span>单次点击同步下发 19 关节轨迹、推荐灯板表情与小诺语音，完播自动回默认眼。</span>
+          </div>
+          <div class="feature-item">
+            <strong>⏱ accepted 自动卡点</strong>
+            <span>监听真机 accepted 信号按起势偏移延迟发声，支持本体扬声器或电脑浏览器播报。</span>
+          </div>
+          <div class="feature-item">
+            <strong>🛡 多档限速与急停安全</strong>
+            <span>0.35x–0.9x 运控速度倍率随时切换，提供免确认急停、复位站立、折叠与远程下电。</span>
+          </div>
+          <div class="feature-item">
+            <strong>🎛 单机 / 批量协同调度</strong>
+            <span>左侧设备栏管理多台 W50 真机（339 / 6 / 34 号机），支持单机调试与多机统一联播。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PART 1-B: 35 个动作小标签墙（点击弹出左右对比页）
+         ========================================== -->
+    <section id="home-comparisons">
+      <div class="part-header">
+        <div>
+          <span class="part-tag">PART 01-B · 逐项实拍验证</span>
+          <h2>35 个家庭场景动作 · 点击标签查看左右对比</h2>
+          <p class="part-sub">按工作台 7 大场景排列全部 35 个动作标签；点击任意小标签即可弹出该动作的<strong>左侧工作台卡片 + 右侧 339 号真机实拍视频</strong>对比页面。</p>
+        </div>
+      </div>
+
+      <div class="tag-wall-card">
+        <div class="filter-bar">
+          <div class="filter-top">
+            <div class="filter-title">
+              动作快速索引
+              <span class="filter-count-badge" id="visible-count">显示 35 / 35 个动作（含 33 条真机实拍）</span>
+              <span class="legend-inline">
+                <span><i class="dot-real"></i>含真机实拍 (33)</span>
+                <span><i class="dot-sim"></i>仅 3D 预览 (2)</span>
+              </span>
+            </div>
+            <div class="filter-right">
+              <input type="search" id="action-search" class="search-box" placeholder="搜索编号、动作名、台词或表情…" />
+              <label class="only-real-toggle">
+                <input type="checkbox" id="only-real-cb" />
+                仅看含真机实拍 (33)
+              </label>
+            </div>
+          </div>
+          <div class="cat-pills" id="cat-pills">
+            <button type="button" class="cat-pill active" data-cat="ALL">全部 <span>35</span></button><button type="button" class="cat-pill" data-cat="出门送别">出门送别 <span>5</span></button><button type="button" class="cat-pill" data-cat="早安晚安">早安晚安 <span>6</span></button><button type="button" class="cat-pill" data-cat="客厅待客">客厅待客 <span>5</span></button><button type="button" class="cat-pill" data-cat="情绪陪伴">情绪陪伴 <span>7</span></button><button type="button" class="cat-pill" data-cat="健康与协作">健康与协作 <span>4</span></button><button type="button" class="cat-pill" data-cat="节日与娱乐">节日与娱乐 <span>3</span></button><button type="button" class="cat-pill" data-cat="状态与待机">状态与待机 <span>5</span></button>
+          </div>
+        </div>
+
+        <div class="tag-wall-body" id="tag-wall-body">
+          
+    <div class="tag-group" data-group-cat="出门送别">
+      <div class="tag-group-label">
+        <span class="cat-dot"></span>
+        <strong>出门送别</strong>
+        <span class="tag-group-cnt">5</span>
+      </div>
+      <div class="tag-chips">
+        
+          <button type="button" class="action-chip has-real" data-action-id="HM01" data-cat="出门送别" data-has-real="true" data-search="hm01 出门送别 · 挥手目送 拜拜啦，路上注意安全，我在家等你回来哦！ 弯月笑眼" title="点击查看 HM01 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM01</span>
+            <span class="chip-name">挥手目送</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_01.gif" alt="弯月笑眼" loading="lazy" />
+            
+            <span class="chip-dur">14.3s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM02" data-cat="出门送别" data-has-real="true" data-search="hm02 出门送别 · 递物提醒 哎等一下等一下！手机钥匙都拿好了吗，可别忘带东西啦。 闪亮星星眼" title="点击查看 HM02 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM02</span>
+            <span class="chip-name">递物提醒</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_06.gif" alt="闪亮星星眼" loading="lazy" />
+            
+            <span class="chip-dur">9.3s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM03" data-cat="出门送别" data-has-real="true" data-search="hm03 出门送别 · 双拳加油 嘿嘿，今天也一定会顺顺利利的，加油呀！ 超级星星眼" title="点击查看 HM03 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM03</span>
+            <span class="chip-name">双拳加油</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_18.gif" alt="超级星星眼" loading="lazy" />
+            
+            <span class="chip-dur">12.8s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM04" data-cat="出门送别" data-has-real="true" data-search="hm04 出门送别 · 保暖叮嘱 外头有点起风了，记得把外套拉好，别着凉啦！ 闭眼微笑" title="点击查看 HM04 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM04</span>
+            <span class="chip-name">保暖叮嘱</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_03.gif" alt="闭眼微笑" loading="lazy" />
+            
+            <span class="chip-dur">9.2s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM05" data-cat="出门送别" data-has-real="true" data-search="hm05 出门送别 · 依依不舍 啊，这就出门啦，那你忙完早点回来陪我玩呀。 害羞" title="点击查看 HM05 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM05</span>
+            <span class="chip-name">依依不舍</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_17.gif" alt="害羞" loading="lazy" />
+            
+            <span class="chip-dur">11.6s</span>
+          </button>
+      </div>
+    </div>
+    <div class="tag-group" data-group-cat="早安晚安">
+      <div class="tag-group-label">
+        <span class="cat-dot"></span>
+        <strong>早安晚安</strong>
+        <span class="tag-group-cnt">6</span>
+      </div>
+      <div class="tag-chips">
+        
+          <button type="button" class="action-chip has-real" data-action-id="HM06" data-cat="早安晚安" data-has-real="true" data-search="hm06 早安唤醒 · 舒展伸懒腰 嗯，早安呀！快跟我一起伸个大懒腰，把瞌睡甩掉！ 弯月笑眼" title="点击查看 HM06 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM06</span>
+            <span class="chip-name">舒展伸懒腰</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_01.gif" alt="弯月笑眼" loading="lazy" />
+            
+            <span class="chip-dur">12.0s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM07" data-cat="早安晚安" data-has-real="true" data-search="hm07 早安唤醒 · 拉幕播报 哇，快看外面，太阳都晒屁股啦，今天天气超好的！ 闪亮星星眼" title="点击查看 HM07 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM07</span>
+            <span class="chip-name">拉幕播报</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_06.gif" alt="闪亮星星眼" loading="lazy" />
+            
+            <span class="chip-dur">11.6s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM08" data-cat="早安晚安" data-has-real="true" data-search="hm08 早安唤醒 · 轻唤起床 嘿，大懒虫，还赖在被窝里呀？再不起床可真要迟到咯！ 弯月笑眼" title="点击查看 HM08 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM08</span>
+            <span class="chip-name">轻唤起床</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_01.gif" alt="弯月笑眼" loading="lazy" />
+            
+            <span class="chip-dur">12.6s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM09" data-cat="早安晚安" data-has-real="true" data-search="hm09 晚安伴睡 · 轻嘘哄睡 嘘，都这么晚啦，别再玩手机了，快乖乖闭眼睡觉吧。 闭眼微笑" title="点击查看 HM09 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM09</span>
+            <span class="chip-name">轻嘘哄睡</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_03.gif" alt="闭眼微笑" loading="lazy" />
+            
+            <span class="chip-dur">9.0s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM10" data-cat="早安晚安" data-has-real="true" data-search="hm10 晚安伴睡 · 温柔晚安 好啦，忙了一天也该歇歇了，盖好被子，晚安呀，好梦。 爱心笑脸" title="点击查看 HM10 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM10</span>
+            <span class="chip-name">温柔晚安</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_05.gif" alt="爱心笑脸" loading="lazy" />
+            
+            <span class="chip-dur">13.0s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM11" data-cat="早安晚安" data-has-real="true" data-search="hm11 晚安伴睡 · 困倦休眠 好困呀，我也该回底座充个电啦，明早再叫你起床哦。 闭眼微笑" title="点击查看 HM11 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM11</span>
+            <span class="chip-name">困倦休眠</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_03.gif" alt="闭眼微笑" loading="lazy" />
+            
+            <span class="chip-dur">9.8s</span>
+          </button>
+      </div>
+    </div>
+    <div class="tag-group" data-group-cat="客厅待客">
+      <div class="tag-group-label">
+        <span class="cat-dot"></span>
+        <strong>客厅待客</strong>
+        <span class="tag-group-cnt">5</span>
+      </div>
+      <div class="tag-chips">
+        
+          <button type="button" class="action-chip has-real" data-action-id="HM12" data-cat="客厅待客" data-has-real="true" data-search="hm12 客厅待客 · 躬身奉茶 来，先喝口热茶暖暖身子，小心有点烫哦。 弯月笑眼" title="点击查看 HM12 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM12</span>
+            <span class="chip-name">躬身奉茶</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_01.gif" alt="弯月笑眼" loading="lazy" />
+            
+            <span class="chip-dur">7.8s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM13" data-cat="客厅待客" data-has-real="true" data-search="hm13 客厅待客 · 侧身请坐 来来，快这边坐，就当自己家一样，别客气呀！ 弯月笑眼" title="点击查看 HM13 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM13</span>
+            <span class="chip-name">侧身请坐</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_01.gif" alt="弯月笑眼" loading="lazy" />
+            
+            <span class="chip-dur">7.8s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM14" data-cat="客厅待客" data-has-real="true" data-search="hm14 客厅待客 · 抚胸自荐 哈喽呀，初次见面！我是这个家的小管家小诺，很高兴认识你！ 闪亮星星眼" title="点击查看 HM14 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM14</span>
+            <span class="chip-name">抚胸自荐</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_06.gif" alt="闪亮星星眼" loading="lazy" />
+            
+            <span class="chip-dur">9.2s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM15" data-cat="客厅待客" data-has-real="true" data-search="hm15 客厅待客 · 害羞致谢 哎呀，被你这么一夸，我都不好意思啦，嘿嘿谢谢你呀！ 害羞" title="点击查看 HM15 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM15</span>
+            <span class="chip-name">害羞致谢</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_17.gif" alt="害羞" loading="lazy" />
+            
+            <span class="chip-dur">12.4s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM16" data-cat="客厅待客" data-has-real="true" data-search="hm16 客厅待客 · 指引方位 洗手间就在那边，顺着走廊往右拐就能看到啦。 闪亮星星眼" title="点击查看 HM16 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM16</span>
+            <span class="chip-name">指引方位</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_06.gif" alt="闪亮星星眼" loading="lazy" />
+            
+            <span class="chip-dur">8.6s</span>
+          </button>
+      </div>
+    </div>
+    <div class="tag-group" data-group-cat="情绪陪伴">
+      <div class="tag-group-label">
+        <span class="cat-dot"></span>
+        <strong>情绪陪伴</strong>
+        <span class="tag-group-cnt">7</span>
+      </div>
+      <div class="tag-chips">
+        
+          <button type="button" class="action-chip has-real" data-action-id="HM17" data-cat="情绪陪伴" data-has-real="true" data-search="hm17 情绪安慰 · 倾身倾听 嗯，我在听呢，不着急，你慢慢说就好。 闭眼微笑" title="点击查看 HM17 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM17</span>
+            <span class="chip-name">倾身倾听</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_03.gif" alt="闭眼微笑" loading="lazy" />
+            
+            <span class="chip-dur">8.8s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM18" data-cat="情绪陪伴" data-has-real="true" data-search="hm18 情绪安慰 · 轻柔安抚 今天累坏了吧，来抱一下，你已经做得很棒啦。 爱心笑脸" title="点击查看 HM18 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM18</span>
+            <span class="chip-name">轻柔安抚</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_05.gif" alt="爱心笑脸" loading="lazy" />
+            
+            <span class="chip-dur">8.0s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM19" data-cat="情绪陪伴" data-has-real="true" data-search="hm19 情绪共鸣 · 拍手喝彩 哇，这也太厉害了吧！为你鼓掌！ 超级星星眼" title="点击查看 HM19 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM19</span>
+            <span class="chip-name">拍手喝彩</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_18.gif" alt="超级星星眼" loading="lazy" />
+            
+            <span class="chip-dur">10.8s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM20" data-cat="情绪陪伴" data-has-real="true" data-search="hm20 情绪共鸣 · 过顶比心 嘿嘿，送你一个大大的爱心呀！ 爱心笑脸" title="点击查看 HM20 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM20</span>
+            <span class="chip-name">过顶比心</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_05.gif" alt="爱心笑脸" loading="lazy" />
+            
+            <span class="chip-dur">11.6s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM21" data-cat="情绪陪伴" data-has-real="true" data-search="hm21 情绪共鸣 · 欢呼撒花 耶！太棒啦，今天必须好好庆祝一下！ 超级星星眼" title="点击查看 HM21 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM21</span>
+            <span class="chip-name">欢呼撒花</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_18.gif" alt="超级星星眼" loading="lazy" />
+            
+            <span class="chip-dur">12.2s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM22" data-cat="情绪陪伴" data-has-real="true" data-search="hm22 日常逗趣 · 摊手无奈 哎呀，这下可真把我给难住啦。 流汗" title="点击查看 HM22 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM22</span>
+            <span class="chip-name">摊手无奈</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_14.gif" alt="流汗" loading="lazy" />
+            
+            <span class="chip-dur">8.4s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM23" data-cat="情绪陪伴" data-has-real="true" data-search="hm23 日常逗趣 · 捂脸偷笑 哎呀，本来还想偷偷躲一下呢，结果还是被你发现啦！ 害羞" title="点击查看 HM23 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM23</span>
+            <span class="chip-name">捂脸偷笑</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_17.gif" alt="害羞" loading="lazy" />
+            
+            <span class="chip-dur">9.6s</span>
+          </button>
+      </div>
+    </div>
+    <div class="tag-group" data-group-cat="健康与协作">
+      <div class="tag-group-label">
+        <span class="cat-dot"></span>
+        <strong>健康与协作</strong>
+        <span class="tag-group-cnt">4</span>
+      </div>
+      <div class="tag-chips">
+        
+          <button type="button" class="action-chip has-real" data-action-id="HM24" data-cat="健康与协作" data-has-real="true" data-search="hm24 健康关怀 · 举杯催喝水 都坐了快一个小时啦，先停下来喝口水润润嗓子吧。 弯月笑眼" title="点击查看 HM24 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM24</span>
+            <span class="chip-name">举杯催喝水</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_01.gif" alt="弯月笑眼" loading="lazy" />
+            
+            <span class="chip-dur">7.4s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM25" data-cat="健康与协作" data-has-real="true" data-search="hm25 健康关怀 · 领操拉伸 来来，跟我一起活动一下肩膀，一二三，好好舒展一下！ 闪亮星星眼" title="点击查看 HM25 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM25</span>
+            <span class="chip-name">领操拉伸</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_06.gif" alt="闪亮星星眼" loading="lazy" />
+            
+            <span class="chip-dur">11.0s</span>
+          </button>
+          <button type="button" class="action-chip sim-only" data-action-id="HM26" data-cat="健康与协作" data-has-real="false" data-search="hm26 寻物协作 · 左右张望 别急呀，我帮你到处瞄一瞄，看看它跑到哪儿去啦。 查找" title="点击查看 HM26 卡片与 3D 预览">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM26</span>
+            <span class="chip-name">左右张望</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_22.gif" alt="查找" loading="lazy" />
+            
+            <span class="chip-dur">6.6s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM27" data-cat="健康与协作" data-has-real="true" data-search="hm27 任务完成 · 擦汗完工 呼，总算大功告成啦！怎么样，快夸夸我吧！ 超级星星眼" title="点击查看 HM27 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM27</span>
+            <span class="chip-name">擦汗完工</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_18.gif" alt="超级星星眼" loading="lazy" />
+            
+            <span class="chip-dur">9.6s</span>
+          </button>
+      </div>
+    </div>
+    <div class="tag-group" data-group-cat="节日与娱乐">
+      <div class="tag-group-label">
+        <span class="cat-dot"></span>
+        <strong>节日与娱乐</strong>
+        <span class="tag-group-cnt">3</span>
+      </div>
+      <div class="tag-chips">
+        
+          <button type="button" class="action-chip has-real" data-action-id="HM28" data-cat="节日与娱乐" data-has-real="true" data-search="hm28 节日祝福 · 拱手作揖 新年快乐呀！祝你新的一年万事顺意，恭喜发财！ 爱心笑脸" title="点击查看 HM28 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM28</span>
+            <span class="chip-name">拱手作揖</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_05.gif" alt="爱心笑脸" loading="lazy" />
+            
+            <span class="chip-dur">8.6s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM29" data-cat="节日与娱乐" data-has-real="true" data-search="hm29 生日庆祝 · 捧礼献歌 祝你生日快乐呀！（唱）祝你生日快乐，祝你生日快乐～ 爱心笑脸" title="点击查看 HM29 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM29</span>
+            <span class="chip-name">捧礼献歌</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_05.gif" alt="爱心笑脸" loading="lazy" />
+            <span class="chip-extra">原声演唱</span>
+            <span class="chip-dur">15.0s</span>
+          </button>
+          <button type="button" class="action-chip sim-only" data-action-id="HM30" data-cat="节日与娱乐" data-has-real="false" data-search="hm30 休闲娱乐 · 随乐律动 啦啦啦，这旋律真好听，来跟我一起轻轻摇摆一下吧！ 音乐表情" title="点击查看 HM30 卡片与 3D 预览">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM30</span>
+            <span class="chip-name">随乐律动</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_07.gif" alt="音乐表情" loading="lazy" />
+            
+            <span class="chip-dur">7.8s</span>
+          </button>
+      </div>
+    </div>
+    <div class="tag-group" data-group-cat="状态与待机">
+      <div class="tag-group-label">
+        <span class="cat-dot"></span>
+        <strong>状态与待机</strong>
+        <span class="tag-group-cnt">5</span>
+      </div>
+      <div class="tag-chips">
+        
+          <button type="button" class="action-chip has-real" data-action-id="HM31" data-cat="状态与待机" data-has-real="true" data-search="hm31 对话异常 · 疑惑歪头 嗯？不好意思呀，我刚才没太听清，你能再说一遍吗？ 思考" title="点击查看 HM31 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM31</span>
+            <span class="chip-name">疑惑歪头</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_21.gif" alt="思考" loading="lazy" />
+            
+            <span class="chip-dur">8.2s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM32" data-cat="状态与待机" data-has-real="true" data-search="hm32 被动响应 · 循声回望 咦，是在叫我吗？我来啦！ 唤醒" title="点击查看 HM32 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM32</span>
+            <span class="chip-name">循声回望</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_20.gif" alt="唤醒" loading="lazy" />
+            
+            <span class="chip-dur">7.0s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM33" data-cat="状态与待机" data-has-real="true" data-search="hm33 电量状态 · 低电求充 哎呀，我快没电啦，得赶紧去补补能量才行。 电量低" title="点击查看 HM33 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM33</span>
+            <span class="chip-name">低电求充</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_23.gif" alt="电量低" loading="lazy" />
+            
+            <span class="chip-dur">7.0s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM34" data-cat="状态与待机" data-has-real="true" data-search="hm34 电量状态 · 满血复活 叮咚！电量百分百充满啦，我满血复活，随时听你差遣！ 已充满电" title="点击查看 HM34 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM34</span>
+            <span class="chip-name">满血复活</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_26.gif" alt="已充满电" loading="lazy" />
+            
+            <span class="chip-dur">8.6s</span>
+          </button>
+          <button type="button" class="action-chip has-real" data-action-id="HM35" data-cat="状态与待机" data-has-real="true" data-search="hm35 待机生命感 · 好奇张望  默认表情" title="点击查看 HM35 卡片与真机实拍对比">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span class="chip-id">HM35</span>
+            <span class="chip-name">好奇张望</span>
+            <img class="chip-exp" src="./showcase_assets/expressions/expression_00.gif" alt="默认表情" loading="lazy" />
+            <span class="chip-extra">静音待机</span>
+            <span class="chip-dur">8.6s</span>
+          </button>
+      </div>
+    </div>
+        </div>
+
+        <div class="tag-wall-hint">
+          <span>💡 提示：点击任意动作标签弹出「左卡片 · 右真机」对比弹窗；弹窗内支持 <strong>试听语音</strong>、<strong>切换 3D 预览</strong>，并可用键盘 <code>←</code> / <code>→</code> 连续切换动作。</span>
+          <span>数据来源：<code>home_action.mp4</code> 逐动作音视频精准切分</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       PART 2: 小诺跳舞学习平台 (18508)
+       ========================================== -->
+  <section id="dance-platform" class="studio-band">
+    <div class="container" style="padding-top:0; padding-bottom:0;">
+      <div class="part-header" style="margin-top:0;">
+        <div>
+          <span class="part-tag">PART 02 · 小诺跳舞学习平台</span>
+          <h2>小诺跳舞学习平台 · Motion Studio</h2>
+          <p class="part-sub">本地服务 <code>http://127.0.0.1:18508/</code> · 支持任意舞蹈/动作视频上传与真机相机直录，全自动完成姿态提取、单目深度修复、19-DOF 安全映射、节拍配乐与真机下发。</p>
+        </div>
+      </div>
+
+      <div class="dark-showcase">
+        <div class="dark-bar">
+          <div class="browser-dots"><i></i><i></i><i></i></div>
+          <div class="dark-url">⚡ http://127.0.0.1:18508/ — 小诺跳舞学习平台 · v3 真机 (19-DOF)</div>
+          <div class="browser-controls">
+            <button type="button" class="dark-btn active" data-target="dp-view" data-mode="shot1">📸 平台主界面</button>
+            <button type="button" class="dark-btn" data-target="dp-view" data-mode="shot2">📊 对比与精度诊断</button>
+            <button type="button" class="dark-btn" data-target="dp-view" data-mode="live" data-src="http://127.0.0.1:18508/">🌐 实时平台 (18508)</button>
+            <a class="dark-btn" href="http://127.0.0.1:18508/" target="_blank" rel="noopener">↗ 新窗口打开</a>
+          </div>
+        </div>
+        <div class="browser-viewport" id="dp-view" style="background:#0a1019;">
+          <img loading="lazy" decoding="async" class="view-shot1" src="./showcase_assets/screenshots/dance_18508_top.png" alt="小诺跳舞学习平台主界面截图" />
+          <img loading="lazy" decoding="async" class="view-shot2 hidden" src="./showcase_assets/screenshots/dance_18508_compare.png" alt="小诺跳舞学习平台左右对比与指标截图" />
+          <iframe class="view-live hidden" title="小诺跳舞学习平台实时页面"></iframe>
+        </div>
+
+        <div class="task-banner">
+          <div class="task-name">
+            <span class="task-check">✓</span>
+            <span>本次真机执行任务：没有哪个popper能拒绝迈克尔杰克逊</span>
+          </div>
+          <span class="task-time">[12-28 18:20] · 已完成 · BGM 已同步</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box"><span>姿态检出率</span><strong>100%</strong></div>
+          <div class="metric-box"><span>关键帧 / 频率</span><strong>681 · 10 Hz</strong></div>
+          <div class="metric-box"><span>左臂中位误差</span><strong>16.3° / 22.1°</strong></div>
+          <div class="metric-box"><span>右臂中位误差</span><strong>16.5° / 18.5°</strong></div>
+          <div class="metric-box"><span>学习后动作时长</span><strong>68.03s (0.38x)</strong></div>
+          <div class="metric-box"><span>节拍与碰撞检测</span><strong>112.3 BPM · 0 帧</strong></div>
+        </div>
+        <div class="metric-note">
+          诊断摘要：上臂 / 前臂误差按角度统计；碰撞检测 0 帧；已按 112.3 BPM 音频节拍对齐表情与律动；自动修复单目深度/翻转 16 帧；339 原速直发合规；幅度保留 107.1% · 过顶召回 93.3%。
+        </div>
+      </div>
+
+      <!-- 2-A: MJ Human vs Real Robot Side-by-Side Comparison -->
+      <div id="mj-compare" class="theater-card">
+        <div class="theater-head">
+          <div>
+            <h3><span class="step-num">02-A</span> 真人参考 vs 小诺真机执行 · 左右对比视频</h3>
+            <p>任务「没有哪个popper能拒绝迈克尔杰克逊」：左侧为原片真人舞者（按真机执行节拍逐段对齐），右侧为 339 号小诺 W50 1.0x 原速真机实拍（<code>dancing_xiaonuo.mp4</code>）。</p>
+          </div>
+          <div class="browser-controls">
+            <button type="button" class="dark-btn active" data-target="mj-player-wrap" data-mode="real">🤖 真人 vs 真机实拍对比</button>
+            <button type="button" class="dark-btn" data-target="mj-player-wrap" data-mode="sim">🎞 真人 vs 3D 仿真 (含 BGM)</button>
+            <a class="dark-btn" href="./showcase_assets/dance/mj_human_vs_real.mp4" download="小诺真机对比_迈克尔杰克逊Popping.mp4">↓ 下载对比视频</a>
+          </div>
+        </div>
+        <div class="theater-body" id="mj-player-wrap">
+          <video class="theater-video sync-video mode-real" controls preload="none" playsinline src="./showcase_assets/dance/mj_human_vs_real.mp4"></video>
+          <video class="theater-video sync-video mode-sim hidden" controls preload="none" playsinline src="./showcase_assets/dance/mj_compare_3d.mp4"></video>
+        </div>
+      </div>
+
+      <!-- 2-B: Head-Camera Recording & Imitation Comparison -->
+      <div id="headcam-compare" class="theater-card">
+        <div class="theater-head">
+          <div>
+            <h3><span class="step-num">02-B</span> 小诺头摄录制后模仿 · 对比展示</h3>
+            <p>端到端「看一遍就会做」闭环：由小诺头部相机第一视角直接录制真人健身拉伸示范（<code>1.mp4</code>），平台自动学习并下发至小诺真机完成模仿执行（<code>fitness.mp4</code>）。</p>
+          </div>
+          <div class="browser-controls">
+            <button type="button" class="dark-btn active" data-target="hc-player-wrap" data-mode="merged">🎬 左右同步对比视频</button>
+            <button type="button" class="dark-btn" data-target="hc-player-wrap" data-mode="split">📺 双原片独立对照</button>
+            <a class="dark-btn" href="./showcase_assets/headcam/headcam_imitation_compare.mp4" download="小诺头摄录制后模仿对比.mp4">↓ 下载对比视频</a>
+          </div>
+        </div>
+        <div class="theater-body" id="hc-player-wrap">
+          <div class="mode-merged">
+            <video class="theater-video sync-video" controls preload="none" playsinline src="./showcase_assets/headcam/headcam_imitation_compare.mp4"></video>
+          </div>
+          <div class="mode-split hidden">
+            <div class="dual-split">
+              <div class="dual-pane">
+                <div class="dual-pane-head">
+                  <div>📷 小诺头部相机录制 · 参考真人视频</div>
+                  <span>1.mp4 · 8.2s · 960×540</span>
+                </div>
+                <div class="dual-pane-body">
+                  <video id="hc-orig-left" controls preload="none" playsinline loop src="./showcase_assets/headcam/headcam_ref_1.mp4"></video>
+                </div>
+              </div>
+              <div class="dual-pane">
+                <div class="dual-pane-head">
+                  <div>🤖 小诺 W50 真机模仿执行</div>
+                  <span>fitness.mp4 · 31.0s · H.264</span>
+                </div>
+                <div class="dual-pane-body">
+                  <video id="hc-orig-right" controls preload="none" playsinline src="./showcase_assets/headcam/headcam_real_fitness.mp4"></video>
+                </div>
+              </div>
+            </div>
+            <div class="dual-sync-bar">
+              <button type="button" class="dark-btn active" id="btn-dual-play">▶ 同时从头播放双原片（左侧循环参考）</button>
+              <button type="button" class="dark-btn" id="btn-dual-pause">⏸ 暂停双原片</button>
+            </div>
+          </div>
+        </div>
+        <div class="pipeline-steps">
+          <div class="pipe-step">
+            <strong>① 339 板端头部相机直录</strong>
+            <p>无需外接相机与导片，直接通过小诺头部视角录制示范者双臂展胸与上举动作（画面两侧可见小诺双臂）。</p>
+          </div>
+          <div class="pipe-step">
+            <strong>② 自动姿态提取与 19-DOF 映射</strong>
+            <p>平台自动识别人体上肢关节角度并适配 W50 运动学约束与关节安全限速，保证零自碰撞平滑过渡。</p>
+          </div>
+          <div class="pipe-step">
+            <strong>③ 真机一键复现模仿</strong>
+            <p>下发至 339 号小诺真机，完整复现「双臂展开舒展 → 自然回落 → 二次举臂伸展 → 站立复位」全流程。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup Action Comparison Modal -->
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text" aria-hidden="true">
+    <div class="modal-panel">
+      <header class="modal-head">
+        <div class="modal-title-wrap">
+          <span class="modal-id-pill" id="modal-id">HM01</span>
+          <span class="modal-cat-pill" id="modal-cat">出门送别</span>
+          <h3 class="modal-title" id="modal-title-text">挥手目送</h3>
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="modal-nav-btn" id="modal-prev">← 上一个</button>
+          <button type="button" class="modal-nav-btn" id="modal-next">下一个 →</button>
+          <button type="button" class="modal-close-btn" id="modal-close" aria-label="关闭弹窗">×</button>
+        </div>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-foot">
+        <span id="modal-counter">第 1 / 35 个动作</span>
+        <span>快捷键：<code>←</code> / <code>→</code> 切换上下动作 · <code>Esc</code> 关闭</span>
+      </footer>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    小诺 W50 (HB200s v3 · 19-DOF) 阶段成果展示页 · 所有截图、真机实拍切片与左右对比视频均已本地打包至 <code>showcase_assets/</code>，支持离线打开与内网共享演示。
+  </footer>
+
+  <script>
+    (() => {
+      const ACTIONS = [{"id": "HM01", "fullName": "出门送别 · 挥手目送", "title": "挥手目送", "subcat": "出门送别", "category": "出门送别", "line": "拜拜啦，路上注意安全，我在家等你回来哦！", "durationSec": 8.2, "frames": 248, "waypoints": 14, "poseImg": "./showcase_assets/poses/hm01.webp", "simVideo": "./showcase_assets/sim_videos/hm01.mp4", "audio": "./showcase_assets/audio/hm01.wav", "expId": "01", "expName": "弯月笑眼", "expGif": "./showcase_assets/expressions/expression_01.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm01.mp4", "realRange": "00:02–00:16", "realDur": 14.3}, {"id": "HM02", "fullName": "出门送别 · 递物提醒", "title": "递物提醒", "subcat": "出门送别", "category": "出门送别", "line": "哎等一下等一下！手机钥匙都拿好了吗，可别忘带东西啦。", "durationSec": 7.5, "frames": 226, "waypoints": 12, "poseImg": "./showcase_assets/poses/hm02.webp", "simVideo": "./showcase_assets/sim_videos/hm02.mp4", "audio": "./showcase_assets/audio/hm02.wav", "expId": "06", "expName": "闪亮星星眼", "expGif": "./showcase_assets/expressions/expression_06.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm02.mp4", "realRange": "00:18–00:27", "realDur": 9.3}, {"id": "HM03", "fullName": "出门送别 · 双拳加油", "title": "双拳加油", "subcat": "出门送别", "category": "出门送别", "line": "嘿嘿，今天也一定会顺顺利利的，加油呀！", "durationSec": 8.3, "frames": 250, "waypoints": 16, "poseImg": "./showcase_assets/poses/hm03.webp", "simVideo": "./showcase_assets/sim_videos/hm03.mp4", "audio": "./showcase_assets/audio/hm03.wav", "expId": "18", "expName": "超级星星眼", "expGif": "./showcase_assets/expressions/expression_18.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm03.mp4", "realRange": "00:56–01:09", "realDur": 12.8}, {"id": "HM04", "fullName": "出门送别 · 保暖叮嘱", "title": "保暖叮嘱", "subcat": "出门送别", "category": "出门送别", "line": "外头有点起风了，记得把外套拉好，别着凉啦！", "durationSec": 7.8, "frames": 236, "waypoints": 13, "poseImg": "./showcase_assets/poses/hm04.webp", "simVideo": "./showcase_assets/sim_videos/hm04.mp4", "audio": "./showcase_assets/audio/hm04.wav", "expId": "03", "expName": "闭眼微笑", "expGif": "./showcase_assets/expressions/expression_03.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm04.mp4", "realRange": "01:12–01:21", "realDur": 9.2}, {"id": "HM05", "fullName": "出门送别 · 依依不舍", "title": "依依不舍", "subcat": "出门送别", "category": "出门送别", "line": "啊，这就出门啦，那你忙完早点回来陪我玩呀。", "durationSec": 8.6, "frames": 258, "waypoints": 16, "poseImg": "./showcase_assets/poses/hm05.webp", "simVideo": "./showcase_assets/sim_videos/hm05.mp4", "audio": "./showcase_assets/audio/hm05.wav", "expId": "17", "expName": "害羞", "expGif": "./showcase_assets/expressions/expression_17.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm05.mp4", "realRange": "01:39–01:51", "realDur": 11.6}, {"id": "HM06", "fullName": "早安唤醒 · 舒展伸懒腰", "title": "舒展伸懒腰", "subcat": "早安唤醒", "category": "早安晚安", "line": "嗯，早安呀！快跟我一起伸个大懒腰，把瞌睡甩掉！", "durationSec": 7.4, "frames": 224, "waypoints": 11, "poseImg": "./showcase_assets/poses/hm06.webp", "simVideo": "./showcase_assets/sim_videos/hm06.mp4", "audio": "./showcase_assets/audio/hm06.wav", "expId": "01", "expName": "弯月笑眼", "expGif": "./showcase_assets/expressions/expression_01.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm06.mp4", "realRange": "01:53–02:05", "realDur": 12.0}, {"id": "HM07", "fullName": "早安唤醒 · 拉幕播报", "title": "拉幕播报", "subcat": "早安唤醒", "category": "早安晚安", "line": "哇，快看外面，太阳都晒屁股啦，今天天气超好的！", "durationSec": 8.7, "frames": 262, "waypoints": 17, "poseImg": "./showcase_assets/poses/hm07.webp", "simVideo": "./showcase_assets/sim_videos/hm07.mp4", "audio": "./showcase_assets/audio/hm07.wav", "expId": "06", "expName": "闪亮星星眼", "expGif": "./showcase_assets/expressions/expression_06.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm07.mp4", "realRange": "02:06–02:18", "realDur": 11.6}, {"id": "HM08", "fullName": "早安唤醒 · 轻唤起床", "title": "轻唤起床", "subcat": "早安唤醒", "category": "早安晚安", "line": "嘿，大懒虫，还赖在被窝里呀？再不起床可真要迟到咯！", "durationSec": 8.4, "frames": 254, "waypoints": 14, "poseImg": "./showcase_assets/poses/hm08.webp", "simVideo": "./showcase_assets/sim_videos/hm08.mp4", "audio": "./showcase_assets/audio/hm08.wav", "expId": "01", "expName": "弯月笑眼", "expGif": "./showcase_assets/expressions/expression_01.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm08.mp4", "realRange": "02:19–02:32", "realDur": 12.6}, {"id": "HM09", "fullName": "晚安伴睡 · 轻嘘哄睡", "title": "轻嘘哄睡", "subcat": "晚安伴睡", "category": "早安晚安", "line": "嘘，都这么晚啦，别再玩手机了，快乖乖闭眼睡觉吧。", "durationSec": 6.6, "frames": 200, "waypoints": 12, "poseImg": "./showcase_assets/poses/hm09.webp", "simVideo": "./showcase_assets/sim_videos/hm09.mp4", "audio": "./showcase_assets/audio/hm09.wav", "expId": "03", "expName": "闭眼微笑", "expGif": "./showcase_assets/expressions/expression_03.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm09.mp4", "realRange": "02:34–02:43", "realDur": 9.0}, {"id": "HM10", "fullName": "晚安伴睡 · 温柔晚安", "title": "温柔晚安", "subcat": "晚安伴睡", "category": "早安晚安", "line": "好啦，忙了一天也该歇歇了，盖好被子，晚安呀，好梦。", "durationSec": 9.2, "frames": 276, "waypoints": 19, "poseImg": "./showcase_assets/poses/hm10.webp", "simVideo": "./showcase_assets/sim_videos/hm10.mp4", "audio": "./showcase_assets/audio/hm10.wav", "expId": "05", "expName": "爱心笑脸", "expGif": "./showcase_assets/expressions/expression_05.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm10.mp4", "realRange": "02:46–02:59", "realDur": 13.0}, {"id": "HM11", "fullName": "晚安伴睡 · 困倦休眠", "title": "困倦休眠", "subcat": "晚安伴睡", "category": "早安晚安", "line": "好困呀，我也该回底座充个电啦，明早再叫你起床哦。", "durationSec": 9.1, "frames": 274, "waypoints": 16, "poseImg": "./showcase_assets/poses/hm11.webp", "simVideo": "./showcase_assets/sim_videos/hm11.mp4", "audio": "./showcase_assets/audio/hm11.wav", "expId": "03", "expName": "闭眼微笑", "expGif": "./showcase_assets/expressions/expression_03.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm11.mp4", "realRange": "03:01–03:11", "realDur": 9.8}, {"id": "HM12", "fullName": "客厅待客 · 躬身奉茶", "title": "躬身奉茶", "subcat": "客厅待客", "category": "客厅待客", "line": "来，先喝口热茶暖暖身子，小心有点烫哦。", "durationSec": 4.2, "frames": 128, "waypoints": 9, "poseImg": "./showcase_assets/poses/hm12.webp", "simVideo": "./showcase_assets/sim_videos/hm12.mp4", "audio": "./showcase_assets/audio/hm12.wav", "expId": "01", "expName": "弯月笑眼", "expGif": "./showcase_assets/expressions/expression_01.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm12.mp4", "realRange": "03:13–03:20", "realDur": 7.8}, {"id": "HM13", "fullName": "客厅待客 · 侧身请坐", "title": "侧身请坐", "subcat": "客厅待客", "category": "客厅待客", "line": "来来，快这边坐，就当自己家一样，别客气呀！", "durationSec": 4.2, "frames": 126, "waypoints": 8, "poseImg": "./showcase_assets/poses/hm13.webp", "simVideo": "./showcase_assets/sim_videos/hm13.mp4", "audio": "./showcase_assets/audio/hm13.wav", "expId": "01", "expName": "弯月笑眼", "expGif": "./showcase_assets/expressions/expression_01.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm13.mp4", "realRange": "03:23–03:31", "realDur": 7.8}, {"id": "HM14", "fullName": "客厅待客 · 抚胸自荐", "title": "抚胸自荐", "subcat": "客厅待客", "category": "客厅待客", "line": "哈喽呀，初次见面！我是这个家的小管家小诺，很高兴认识你！", "durationSec": 5.2, "frames": 156, "waypoints": 11, "poseImg": "./showcase_assets/poses/hm14.webp", "simVideo": "./showcase_assets/sim_videos/hm14.mp4", "audio": "./showcase_assets/audio/hm14.wav", "expId": "06", "expName": "闪亮星星眼", "expGif": "./showcase_assets/expressions/expression_06.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm14.mp4", "realRange": "03:33–03:42", "realDur": 9.2}, {"id": "HM15", "fullName": "客厅待客 · 害羞致谢", "title": "害羞致谢", "subcat": "客厅待客", "category": "客厅待客", "line": "哎呀，被你这么一夸，我都不好意思啦，嘿嘿谢谢你呀！", "durationSec": 7.1, "frames": 214, "waypoints": 11, "poseImg": "./showcase_assets/poses/hm15.webp", "simVideo": "./showcase_assets/sim_videos/hm15.mp4", "audio": "./showcase_assets/audio/hm15.wav", "expId": "17", "expName": "害羞", "expGif": "./showcase_assets/expressions/expression_17.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm15.mp4", "realRange": "03:44–03:57", "realDur": 12.4}, {"id": "HM16", "fullName": "客厅待客 · 指引方位", "title": "指引方位", "subcat": "客厅待客", "category": "客厅待客", "line": "洗手间就在那边，顺着走廊往右拐就能看到啦。", "durationSec": 4.4, "frames": 134, "waypoints": 10, "poseImg": "./showcase_assets/poses/hm16.webp", "simVideo": "./showcase_assets/sim_videos/hm16.mp4", "audio": "./showcase_assets/audio/hm16.wav", "expId": "06", "expName": "闪亮星星眼", "expGif": "./showcase_assets/expressions/expression_06.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm16.mp4", "realRange": "03:58–04:07", "realDur": 8.6}, {"id": "HM17", "fullName": "情绪安慰 · 倾身倾听", "title": "倾身倾听", "subcat": "情绪安慰", "category": "情绪陪伴", "line": "嗯，我在听呢，不着急，你慢慢说就好。", "durationSec": 5.4, "frames": 164, "waypoints": 9, "poseImg": "./showcase_assets/poses/hm17.webp", "simVideo": "./showcase_assets/sim_videos/hm17.mp4", "audio": "./showcase_assets/audio/hm17.wav", "expId": "03", "expName": "闭眼微笑", "expGif": "./showcase_assets/expressions/expression_03.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm17.mp4", "realRange": "04:09–04:18", "realDur": 8.8}, {"id": "HM18", "fullName": "情绪安慰 · 轻柔安抚", "title": "轻柔安抚", "subcat": "情绪安慰", "category": "情绪陪伴", "line": "今天累坏了吧，来抱一下，你已经做得很棒啦。", "durationSec": 5.7, "frames": 172, "waypoints": 9, "poseImg": "./showcase_assets/poses/hm18.webp", "simVideo": "./showcase_assets/sim_videos/hm18.mp4", "audio": "./showcase_assets/audio/hm18.wav", "expId": "05", "expName": "爱心笑脸", "expGif": "./showcase_assets/expressions/expression_05.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm18.mp4", "realRange": "04:19–04:27", "realDur": 8.0}, {"id": "HM19", "fullName": "情绪共鸣 · 拍手喝彩", "title": "拍手喝彩", "subcat": "情绪共鸣", "category": "情绪陪伴", "line": "哇，这也太厉害了吧！为你鼓掌！", "durationSec": 6.4, "frames": 194, "waypoints": 13, "poseImg": "./showcase_assets/poses/hm19.webp", "simVideo": "./showcase_assets/sim_videos/hm19.mp4", "audio": "./showcase_assets/audio/hm19.wav", "expId": "18", "expName": "超级星星眼", "expGif": "./showcase_assets/expressions/expression_18.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm19.mp4", "realRange": "04:29–04:40", "realDur": 10.8}, {"id": "HM20", "fullName": "情绪共鸣 · 过顶比心", "title": "过顶比心", "subcat": "情绪共鸣", "category": "情绪陪伴", "line": "嘿嘿，送你一个大大的爱心呀！", "durationSec": 7.0, "frames": 212, "waypoints": 16, "poseImg": "./showcase_assets/poses/hm20.webp", "simVideo": "./showcase_assets/sim_videos/hm20.mp4", "audio": "./showcase_assets/audio/hm20.wav", "expId": "05", "expName": "爱心笑脸", "expGif": "./showcase_assets/expressions/expression_05.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm20.mp4", "realRange": "04:42–04:54", "realDur": 11.6}, {"id": "HM21", "fullName": "情绪共鸣 · 欢呼撒花", "title": "欢呼撒花", "subcat": "情绪共鸣", "category": "情绪陪伴", "line": "耶！太棒啦，今天必须好好庆祝一下！", "durationSec": 7.4, "frames": 222, "waypoints": 12, "poseImg": "./showcase_assets/poses/hm21.webp", "simVideo": "./showcase_assets/sim_videos/hm21.mp4", "audio": "./showcase_assets/audio/hm21.wav", "expId": "18", "expName": "超级星星眼", "expGif": "./showcase_assets/expressions/expression_18.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm21.mp4", "realRange": "04:55–05:07", "realDur": 12.2}, {"id": "HM22", "fullName": "日常逗趣 · 摊手无奈", "title": "摊手无奈", "subcat": "日常逗趣", "category": "情绪陪伴", "line": "哎呀，这下可真把我给难住啦。", "durationSec": 5.3, "frames": 160, "waypoints": 10, "poseImg": "./showcase_assets/poses/hm22.webp", "simVideo": "./showcase_assets/sim_videos/hm22.mp4", "audio": "./showcase_assets/audio/hm22.wav", "expId": "14", "expName": "流汗", "expGif": "./showcase_assets/expressions/expression_14.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm22.mp4", "realRange": "05:09–05:18", "realDur": 8.4}, {"id": "HM23", "fullName": "日常逗趣 · 捂脸偷笑", "title": "捂脸偷笑", "subcat": "日常逗趣", "category": "情绪陪伴", "line": "哎呀，本来还想偷偷躲一下呢，结果还是被你发现啦！", "durationSec": 7.3, "frames": 220, "waypoints": 13, "poseImg": "./showcase_assets/poses/hm23.webp", "simVideo": "./showcase_assets/sim_videos/hm23.mp4", "audio": "./showcase_assets/audio/hm23.wav", "expId": "17", "expName": "害羞", "expGif": "./showcase_assets/expressions/expression_17.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm23.mp4", "realRange": "05:20–05:30", "realDur": 9.6}, {"id": "HM24", "fullName": "健康关怀 · 举杯催喝水", "title": "举杯催喝水", "subcat": "健康关怀", "category": "健康与协作", "line": "都坐了快一个小时啦，先停下来喝口水润润嗓子吧。", "durationSec": 6.0, "frames": 182, "waypoints": 10, "poseImg": "./showcase_assets/poses/hm24.webp", "simVideo": "./showcase_assets/sim_videos/hm24.mp4", "audio": "./showcase_assets/audio/hm24.wav", "expId": "01", "expName": "弯月笑眼", "expGif": "./showcase_assets/expressions/expression_01.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm24.mp4", "realRange": "05:32–05:39", "realDur": 7.4}, {"id": "HM25", "fullName": "健康关怀 · 领操拉伸", "title": "领操拉伸", "subcat": "健康关怀", "category": "健康与协作", "line": "来来，跟我一起活动一下肩膀，一二三，好好舒展一下！", "durationSec": 7.8, "frames": 236, "waypoints": 14, "poseImg": "./showcase_assets/poses/hm25.webp", "simVideo": "./showcase_assets/sim_videos/hm25.mp4", "audio": "./showcase_assets/audio/hm25.wav", "expId": "06", "expName": "闪亮星星眼", "expGif": "./showcase_assets/expressions/expression_06.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm25.mp4", "realRange": "05:41–05:52", "realDur": 11.0}, {"id": "HM26", "fullName": "寻物协作 · 左右张望", "title": "左右张望", "subcat": "寻物协作", "category": "健康与协作", "line": "别急呀，我帮你到处瞄一瞄，看看它跑到哪儿去啦。", "durationSec": 6.6, "frames": 200, "waypoints": 10, "poseImg": "./showcase_assets/poses/hm26.webp", "simVideo": "./showcase_assets/sim_videos/hm26.mp4", "audio": "./showcase_assets/audio/hm26.wav", "expId": "22", "expName": "查找", "expGif": "./showcase_assets/expressions/expression_22.gif", "extraBadge": "", "hasRealClip": false, "realVideo": null, "realRange": null, "realDur": null}, {"id": "HM27", "fullName": "任务完成 · 擦汗完工", "title": "擦汗完工", "subcat": "任务完成", "category": "健康与协作", "line": "呼，总算大功告成啦！怎么样，快夸夸我吧！", "durationSec": 7.3, "frames": 220, "waypoints": 12, "poseImg": "./showcase_assets/poses/hm27.webp", "simVideo": "./showcase_assets/sim_videos/hm27.mp4", "audio": "./showcase_assets/audio/hm27.wav", "expId": "18", "expName": "超级星星眼", "expGif": "./showcase_assets/expressions/expression_18.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm27.mp4", "realRange": "05:58–06:07", "realDur": 9.6}, {"id": "HM28", "fullName": "节日祝福 · 拱手作揖", "title": "拱手作揖", "subcat": "节日祝福", "category": "节日与娱乐", "line": "新年快乐呀！祝你新的一年万事顺意，恭喜发财！", "durationSec": 6.5, "frames": 196, "waypoints": 12, "poseImg": "./showcase_assets/poses/hm28.webp", "simVideo": "./showcase_assets/sim_videos/hm28.mp4", "audio": "./showcase_assets/audio/hm28.wav", "expId": "05", "expName": "爱心笑脸", "expGif": "./showcase_assets/expressions/expression_05.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm28.mp4", "realRange": "06:09–06:18", "realDur": 8.6}, {"id": "HM29", "fullName": "生日庆祝 · 捧礼献歌", "title": "捧礼献歌", "subcat": "生日庆祝", "category": "节日与娱乐", "line": "祝你生日快乐呀！（唱）祝你生日快乐，祝你生日快乐～", "durationSec": 9.2, "frames": 278, "waypoints": 20, "poseImg": "./showcase_assets/poses/hm29.webp", "simVideo": "./showcase_assets/sim_videos/hm29.mp4", "audio": "./showcase_assets/audio/hm29.wav", "expId": "05", "expName": "爱心笑脸", "expGif": "./showcase_assets/expressions/expression_05.gif", "extraBadge": "原声演唱", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm29.mp4", "realRange": "00:36–00:50", "realDur": 15.0}, {"id": "HM30", "fullName": "休闲娱乐 · 随乐律动", "title": "随乐律动", "subcat": "休闲娱乐", "category": "节日与娱乐", "line": "啦啦啦，这旋律真好听，来跟我一起轻轻摇摆一下吧！", "durationSec": 7.8, "frames": 234, "waypoints": 18, "poseImg": "./showcase_assets/poses/hm30.webp", "simVideo": "./showcase_assets/sim_videos/hm30.mp4", "audio": "./showcase_assets/audio/hm30.wav", "expId": "07", "expName": "音乐表情", "expGif": "./showcase_assets/expressions/expression_07.gif", "extraBadge": "", "hasRealClip": false, "realVideo": null, "realRange": null, "realDur": null}, {"id": "HM31", "fullName": "对话异常 · 疑惑歪头", "title": "疑惑歪头", "subcat": "对话异常", "category": "状态与待机", "line": "嗯？不好意思呀，我刚才没太听清，你能再说一遍吗？", "durationSec": 6.0, "frames": 182, "waypoints": 9, "poseImg": "./showcase_assets/poses/hm31.webp", "simVideo": "./showcase_assets/sim_videos/hm31.mp4", "audio": "./showcase_assets/audio/hm31.wav", "expId": "21", "expName": "思考", "expGif": "./showcase_assets/expressions/expression_21.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm31.mp4", "realRange": "06:21–06:30", "realDur": 8.2}, {"id": "HM32", "fullName": "被动响应 · 循声回望", "title": "循声回望", "subcat": "被动响应", "category": "状态与待机", "line": "咦，是在叫我吗？我来啦！", "durationSec": 5.0, "frames": 152, "waypoints": 10, "poseImg": "./showcase_assets/poses/hm32.webp", "simVideo": "./showcase_assets/sim_videos/hm32.mp4", "audio": "./showcase_assets/audio/hm32.wav", "expId": "20", "expName": "唤醒", "expGif": "./showcase_assets/expressions/expression_20.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm32.mp4", "realRange": "06:32–06:39", "realDur": 7.0}, {"id": "HM33", "fullName": "电量状态 · 低电求充", "title": "低电求充", "subcat": "电量状态", "category": "状态与待机", "line": "哎呀，我快没电啦，得赶紧去补补能量才行。", "durationSec": 6.5, "frames": 196, "waypoints": 10, "poseImg": "./showcase_assets/poses/hm33.webp", "simVideo": "./showcase_assets/sim_videos/hm33.mp4", "audio": "./showcase_assets/audio/hm33.wav", "expId": "23", "expName": "电量低", "expGif": "./showcase_assets/expressions/expression_23.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm33.mp4", "realRange": "06:41–06:48", "realDur": 7.0}, {"id": "HM34", "fullName": "电量状态 · 满血复活", "title": "满血复活", "subcat": "电量状态", "category": "状态与待机", "line": "叮咚！电量百分百充满啦，我满血复活，随时听你差遣！", "durationSec": 6.8, "frames": 206, "waypoints": 13, "poseImg": "./showcase_assets/poses/hm34.webp", "simVideo": "./showcase_assets/sim_videos/hm34.mp4", "audio": "./showcase_assets/audio/hm34.wav", "expId": "26", "expName": "已充满电", "expGif": "./showcase_assets/expressions/expression_26.gif", "extraBadge": "", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm34.mp4", "realRange": "06:50–06:58", "realDur": 8.6}, {"id": "HM35", "fullName": "待机生命感 · 好奇张望", "title": "好奇张望", "subcat": "待机生命感", "category": "状态与待机", "line": "", "durationSec": 7.5, "frames": 226, "waypoints": 14, "poseImg": "./showcase_assets/poses/hm35.webp", "simVideo": "./showcase_assets/sim_videos/hm35.mp4", "audio": null, "expId": "00", "expName": "默认表情", "expGif": "./showcase_assets/expressions/expression_00.gif", "extraBadge": "静音待机", "hasRealClip": true, "realVideo": "./showcase_assets/home_clips/hm35.mp4", "realRange": "07:00–07:09", "realDur": 8.6}];
+      const ACTION_MAP = new Map(ACTIONS.map((a, idx) => [a.id, { ...a, index: idx }]));
+
+      // 0. Hide localhost-only 127.0.0.1 live buttons when colleagues open via LAN IP
+      const isLocalHost = !location.hostname || location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+      if (!isLocalHost) {
+        document.querySelectorAll('[data-mode="live"], a[href^="http://127.0.0.1"]').forEach(el => {
+          el.classList.add('hidden');
+        });
+      }
+
+      // Load metadata only for a visible player near the viewport.
+      if ('IntersectionObserver' in window) {
+        const nearPlayer = new IntersectionObserver(entries => {
+          for (const {target, isIntersecting} of entries) {
+            if (!isIntersecting) continue;
+            nearPlayer.unobserve(target);
+            if (target.readyState === 0 && target.paused) target.preload = 'metadata';
+          }
+        }, {rootMargin: '300px 0px'});
+        document.querySelectorAll('video.theater-video, #hc-orig-left, #hc-orig-right')
+          .forEach(video => nearPlayer.observe(video));
+      }
+
+      // 1. Single active media manager
+      let currentAudio = null;
+      let currentAudioBtn = null;
+
+      function stopAudio() {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+          currentAudio = null;
+        }
+        if (currentAudioBtn) {
+          currentAudioBtn.classList.remove('playing');
+          currentAudioBtn.innerHTML = '<span class="btn-icon">🔊</span> 试听语音';
+          currentAudioBtn = null;
+        }
+      }
+
+      function pauseAllVideos(exceptEl) {
+        document.querySelectorAll('video').forEach(v => {
+          if (v !== exceptEl && !v.paused) v.pause();
+        });
+      }
+
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      // 2. Modal state & rendering
+      const modalEl = document.getElementById('action-modal');
+      const modalBody = document.getElementById('modal-body');
+      const modalIdEl = document.getElementById('modal-id');
+      const modalCatEl = document.getElementById('modal-cat');
+      const modalTitleEl = document.getElementById('modal-title-text');
+      const modalCounterEl = document.getElementById('modal-counter');
+      const btnPrev = document.getElementById('modal-prev');
+      const btnNext = document.getElementById('modal-next');
+      let openActionId = null;
+
+      function visibleActionIds() {
+        return Array.from(document.querySelectorAll('.action-chip:not(.hidden)')).map(el => el.dataset.actionId);
+      }
+
+      function openModal(id) {
+        const item = ACTION_MAP.get(id);
+        if (!item) return;
+
+        stopAudio();
+        pauseAllVideos(null);
+        openActionId = id;
+
+        // Highlight active chip
+        document.querySelectorAll('.action-chip.active-chip').forEach(c => c.classList.remove('active-chip'));
+        const chip = document.querySelector(`.action-chip[data-action-id="${id}"]`);
+        if (chip) chip.classList.add('active-chip');
+
+        modalIdEl.textContent = item.id;
+        modalCatEl.textContent = item.category;
+        modalTitleEl.textContent = item.title;
+
+        const vis = visibleActionIds();
+        const pos = vis.indexOf(id);
+        if (pos >= 0) {
+          modalCounterEl.textContent = `当前筛选第 ${pos + 1} / ${vis.length} 个动作（总第 ${item.index + 1} / ${ACTIONS.length}）`;
+          btnPrev.disabled = pos <= 0;
+          btnNext.disabled = pos >= vis.length - 1;
+        } else {
+          modalCounterEl.textContent = `第 ${item.index + 1} / ${ACTIONS.length} 个动作`;
+          btnPrev.disabled = item.index <= 0;
+          btnNext.disabled = item.index >= ACTIONS.length - 1;
+        }
+
+        const lineHtml = item.line
+          ? `“${esc(item.line)}”`
+          : '<span class="muted-line">（无语音 · 纯待机生命感动作）</span>';
+        const extraHtml = item.extraBadge
+          ? `<span class="tag tag-extra">${esc(item.extraBadge)}</span>`
+          : '';
+        const audioBtn = item.audio
+          ? `<button type="button" class="card-btn audio-btn" data-audio="${item.audio}"><span class="btn-icon">🔊</span> 试听语音</button>`
+          : `<button type="button" class="card-btn audio-btn" disabled><span class="btn-icon">🔇</span> 静音动作</button>`;
+
+        const rightPanel = item.hasRealClip ? `
+          <div class="compare-right">
+            <div class="real-head">
+              <div class="real-badge-group">
+                <span class="real-badge"><span class="live-dot"></span>339 号真机实拍</span>
+                <span class="real-meta">原片 ${esc(item.realRange)} · ${item.realDur}s</span>
+              </div>
+              <span class="real-sound-tag">${item.audio ? '🔊 真机实录原声' : '🤫 无声待机实拍'}</span>
+            </div>
+            <div class="real-video-stage">
+              <video id="modal-right-video" class="sync-video" controls autoplay playsinline src="${item.realVideo}"></video>
+            </div>
+          </div>` : `
+          <div class="compare-right missing-real">
+            <div class="real-head">
+              <div class="real-badge-group">
+                <span class="real-badge warn">本次真机长录未包含</span>
+                <span class="real-meta">提供 3D 正面仿真预览</span>
+              </div>
+              <span class="real-sound-tag">${item.durationSec}s · 30fps</span>
+            </div>
+            <div class="real-video-stage">
+              <video id="modal-right-video" class="sync-video" controls autoplay playsinline poster="${item.poseImg}" src="${item.simVideo}"></video>
+              <div class="fallback-note">home_action.mp4 中未录制 ${item.id}，此处展示工作台 3D 正面动态预览</div>
+            </div>
+          </div>`;
+
+        modalBody.innerHTML = `
+          <div class="modal-compare">
+            <div class="compare-left">
+              <div class="wb-card">
+                <div class="wb-media">
+                  <span class="wb-id">${item.id}</span>
+                  <span class="wb-dur">${item.durationSec}s</span>
+                  <img class="wb-thumb" src="${item.poseImg}" alt="${esc(item.fullName)}" />
+                  <video class="wb-sim-video" controls muted loop playsinline preload="none" src="${item.simVideo}" hidden></video>
+                  <button type="button" class="wb-sim-toggle">🎬 3D 预览</button>
+                </div>
+                <div class="wb-body">
+                  <div class="wb-title-row">
+                    <h4 class="wb-title">${esc(item.title)}</h4>
+                    <span class="wb-spec">${item.waypoints} 路点 · 19-DOF</span>
+                  </div>
+                  <p class="wb-line">${lineHtml}</p>
+                  <div class="wb-tags">
+                    <span class="tag tag-sub">${esc(item.subcat)}</span>
+                    <span class="tag tag-exp">
+                      <img src="${item.expGif}" alt="${esc(item.expName)}" />
+                      ${esc(item.expName)}
+                    </span>
+                    ${extraHtml}
+                  </div>
+                  <div class="wb-actions">
+                    <button type="button" class="card-btn primary-card-btn play-real-trigger">
+                      ▶ ${item.hasRealClip ? '重播右侧真机实拍' : '重播右侧 3D 预览'}
+                    </button>
+                    ${audioBtn}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="compare-arrow" aria-hidden="true"><span>VS</span></div>
+            ${rightPanel}
+          </div>`;
+
+        modalEl.classList.add('open');
+        modalEl.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+
+        // Ensure right video plays cleanly (fallback if browser blocks unmuted autoplay)
+        const rv = document.getElementById('modal-right-video');
+        if (rv) {
+          rv.addEventListener('play', () => stopAudio());
+          const p = rv.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+      }
+
+      function closeModal() {
+        stopAudio();
+        modalBody.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+        modalBody.innerHTML = '';
+        modalEl.classList.remove('open');
+        modalEl.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        openActionId = null;
+      }
+
+      function stepModal(delta) {
+        if (!openActionId) return;
+        const vis = visibleActionIds();
+        const pos = vis.indexOf(openActionId);
+        if (pos >= 0 && pos + delta >= 0 && pos + delta < vis.length) {
+          openModal(vis[pos + delta]);
+        }
+      }
+
+      // Click tag chip to open modal
+      document.getElementById('tag-wall-body').addEventListener('click', (e) => {
+        const chip = e.target.closest('.action-chip');
+        if (chip) openModal(chip.dataset.actionId);
+      });
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      btnPrev.addEventListener('click', () => stepModal(-1));
+      btnNext.addEventListener('click', () => stepModal(1));
+      modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!openActionId) return;
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowLeft') stepModal(-1);
+        else if (e.key === 'ArrowRight') stepModal(1);
+      });
+
+      // Modal internal buttons (audio preview, replay real video, 3D preview toggle)
+      modalBody.addEventListener('click', (e) => {
+        const audioBtn = e.target.closest('.audio-btn');
+        if (audioBtn && !audioBtn.disabled) {
+          const src = audioBtn.dataset.audio;
+          if (currentAudioBtn === audioBtn) {
+            stopAudio();
+            return;
+          }
+          stopAudio();
+          pauseAllVideos(null);
+          const a = new Audio(src);
+          currentAudio = a;
+          currentAudioBtn = audioBtn;
+          audioBtn.classList.add('playing');
+          audioBtn.innerHTML = '<span class="btn-icon">⏹</span> 停止试听';
+          a.play().catch(() => stopAudio());
+          a.addEventListener('ended', stopAudio);
+          return;
+        }
+
+        const playRealBtn = e.target.closest('.play-real-trigger');
+        if (playRealBtn) {
+          const vid = document.getElementById('modal-right-video');
+          if (vid) {
+            stopAudio();
+            vid.currentTime = 0;
+            vid.play().catch(() => {});
+          }
+          return;
+        }
+
+        const simToggle = e.target.closest('.wb-sim-toggle');
+        if (simToggle) {
+          const media = simToggle.closest('.wb-media');
+          const img = media.querySelector('.wb-thumb');
+          const simV = media.querySelector('.wb-sim-video');
+          const showingSim = !simV.hidden;
+          if (showingSim) {
+            simV.pause();
+            simV.hidden = true;
+            img.hidden = false;
+            simToggle.classList.remove('active');
+            simToggle.textContent = '🎬 3D 预览';
+          } else {
+            img.hidden = true;
+            simV.hidden = false;
+            simToggle.classList.add('active');
+            simToggle.textContent = '🖼 静态缩略图';
+            simV.currentTime = 0;
+            simV.play().catch(() => {});
+          }
+        }
+      });
+
+      // 3. Category filter + search + only-real checkbox
+      let activeCat = 'ALL';
+      const searchInput = document.getElementById('action-search');
+      const onlyRealCb = document.getElementById('only-real-cb');
+      const countBadge = document.getElementById('visible-count');
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const onlyReal = onlyRealCb.checked;
+        let visibleTotal = 0;
+        let visibleReal = 0;
+
+        document.querySelectorAll('.tag-group').forEach(group => {
+          let groupVisible = 0;
+          group.querySelectorAll('.action-chip').forEach(chip => {
+            const matchCat = activeCat === 'ALL' || chip.dataset.cat === activeCat;
+            const matchReal = !onlyReal || chip.dataset.hasReal === 'true';
+            const matchSearch = !q || chip.dataset.search.includes(q);
+            const show = matchCat && matchReal && matchSearch;
+            chip.classList.toggle('hidden', !show);
+            if (show) {
+              groupVisible++;
+              visibleTotal++;
+              if (chip.dataset.hasReal === 'true') visibleReal++;
+            }
+          });
+          group.classList.toggle('hidden', groupVisible === 0);
+        });
+        countBadge.textContent = `显示 ${visibleTotal} / 35 个动作（含 ${visibleReal} 条真机实拍）`;
+      }
+
+      document.getElementById('cat-pills').addEventListener('click', (e) => {
+        const pill = e.target.closest('.cat-pill');
+        if (!pill) return;
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCat = pill.dataset.cat;
+        applyFilters();
+      });
+      searchInput.addEventListener('input', applyFilters);
+      onlyRealCb.addEventListener('change', applyFilters);
+
+      // 4. Pause other videos when Part 2 videos play
+      document.querySelectorAll('video.sync-video').forEach(v => {
+        v.addEventListener('play', () => {
+          pauseAllVideos(v);
+          stopAudio();
+        });
+      });
+
+      // 5. Mode switches (8088, 18508, MJ, HeadCam)
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-target][data-mode]');
+        if (!btn) return;
+        const targetId = btn.dataset.target;
+        const mode = btn.dataset.mode;
+        const wrap = document.getElementById(targetId);
+        if (!wrap) return;
+
+        btn.parentElement.querySelectorAll('[data-target="' + targetId + '"]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (targetId === 'wb-view') {
+          const shot = wrap.querySelector('.view-shot');
+          const frame = wrap.querySelector('.view-live');
+          if (mode === 'live') {
+            if (!frame.src) frame.src = btn.dataset.src;
+            shot.classList.add('hidden');
+            frame.classList.remove('hidden');
+          } else {
+            frame.classList.add('hidden');
+            shot.classList.remove('hidden');
+          }
+        } else if (targetId === 'dp-view') {
+          const s1 = wrap.querySelector('.view-shot1');
+          const s2 = wrap.querySelector('.view-shot2');
+          const frame = wrap.querySelector('.view-live');
+          s1.classList.toggle('hidden', mode !== 'shot1');
+          s2.classList.toggle('hidden', mode !== 'shot2');
+          frame.classList.toggle('hidden', mode !== 'live');
+          if (mode === 'live' && !frame.src) frame.src = btn.dataset.src;
+        } else if (targetId === 'mj-player-wrap') {
+          const vReal = wrap.querySelector('.mode-real');
+          const vSim = wrap.querySelector('.mode-sim');
+          vReal.pause(); vSim.pause();
+          vReal.classList.toggle('hidden', mode !== 'real');
+          vSim.classList.toggle('hidden', mode !== 'sim');
+        } else if (targetId === 'hc-player-wrap') {
+          const merged = wrap.querySelector('.mode-merged');
+          const split = wrap.querySelector('.mode-split');
+          pauseAllVideos(null);
+          merged.classList.toggle('hidden', mode !== 'merged');
+          split.classList.toggle('hidden', mode !== 'split');
+        }
+      });
+
+      // 6. Dual head-cam original sync controls
+      const hcL = document.getElementById('hc-orig-left');
+      const hcR = document.getElementById('hc-orig-right');
+      document.getElementById('btn-dual-play')?.addEventListener('click', () => {
+        pauseAllVideos(null);
+        stopAudio();
+        hcL.currentTime = 0;
+        hcR.currentTime = 0;
+        hcL.play().catch(() => {});
+        hcR.play().catch(() => {});
+      });
+      document.getElementById('btn-dual-pause')?.addEventListener('click', () => {
+        hcL.pause();
+        hcR.pause();
+      });
+    })();
+  </script>
+</body>
+</html>
